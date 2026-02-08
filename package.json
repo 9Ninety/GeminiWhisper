@@ -1,0 +1,21 @@
+{
+  "name": "gemini-whisper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-only",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "rm -rf dist && bun build src/handler.mts --target=node --format=esm --outfile=dist/handler.mjs",
+    "zip": "bun run typecheck && bun run build && rm -rf lambda.zip && zip -rj lambda.zip dist/"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.160",
+    "@types/node": "^25.2.1",
+    "typescript": "^5.9.3",
+    "zod": "^4.3.6"
+  },
+  "dependencies": {
+    "@fastify/busboy": "^3.2.0"
+  }
+}
